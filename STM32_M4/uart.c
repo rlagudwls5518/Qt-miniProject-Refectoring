@@ -11,11 +11,23 @@
  * [0] main.c 자원 참조 (extern 선언)
  * =================================================================== */
 extern volatile uint8_t  g_slot_occupancy_mask;
+// NOTE:
+// 서브모터에서쓰는 변수인데 굳이 uart까지 가져와서 변수를 그대로 써야할까?
+
+
 extern volatile uint8_t  g_is_barrier_open;
+
+
 extern volatile uint32_t g_barrier_timer;
 extern uint32_t GetTick(void);
+// NOTE:
+// 선언후 실제로 동작하지 않는 변수 
+
+
 extern int8_t   Slot_FindLowestEmpty(void);
 extern void Servo_MoveBarrier(void);
+// NOTE:
+// uart에서 서브모터를 동작해야할까 의존성이 너무 깊어지는것 같은데
 
 static char s_rx_buffer[UART_RX_BUFFER_SIZE];
 static uint8_t s_rx_index = 0;
